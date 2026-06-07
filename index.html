@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PrimeTime Strippers | Virginia's #1 Adult Entertainment</title>
+  <meta name="description" content="Virginia's hottest adult entertainment. Book male and female strippers for bachelorette parties, birthdays, and private events across Virginia." />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@300;400;600;700&family=Barlow:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --pt-gold: #F5C842;
+      --pt-gold-dark: #C9981A;
+      --pt-black: #0A0A0A;
+      --pt-charcoal: #141414;
+      --pt-smoke: #1E1E1E;
+      --pt-red: #D63030;
+      --pt-offwhite: #F0EDE6;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: var(--pt-black);
+      color: var(--pt-offwhite);
+      font-family: 'Barlow', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* SCROLLBAR */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--pt-black); }
+    ::-webkit-scrollbar-thumb { background: var(--pt-gold); border-radius: 2px; }
+
+    /* ===== NAV ===== */
+    .navbar {
+      background: transparent;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+      padding: 1.2rem 2rem;
+      transition: background 0.4s ease;
+    }
+    .navbar.scrolled {
+      background: rgba(10,10,10,0.95);
+      border-bottom: 1px solid rgba(245,200,66,0.2);
+    }
+    .navbar-brand {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      letter-spacing: 0.08em;
+      color: var(--pt-gold) !important;
+      text-shadow: 0 0 30px rgba(245,200,66,0.4);
+    }
+    .navbar-brand span { color: var(--pt-offwhite); }
+    .nav-link {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      color: var(--pt-offwhite) !important;
+      margin: 0 0.5rem;
+      position: relative;
+      transition: color 0.2s;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--pt-gold);
+      transition: width 0.3s ease;
+    }
+    .nav-link:hover { color: var(--pt-gold) !important; }
+    .nav-link:hover::after { width: 100%; }
+    .nav-cta {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      background: var(--pt-gold);
+      color: var(--pt-black) !important;
+      padding: 0.5rem 1.2rem;
+      border-radius: 0;
+      clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+      transition: background 0.2s, transform 0.2s;
+    }
+    .nav-cta:hover {
+      background: #fff;
+      transform: translateY(-1px);
+    }
+    .nav-cta::after { display: none; }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      background: var(--pt-black);
+    }
+
+    /* Animated grid background */
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(245,200,66,0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(245,200,66,0.06) 1px, transparent 1px);
+      background-size: 60px 60px;
+      animation: gridScroll 20s linear infinite;
+    }
+    @keyframes gridScroll {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(60px); }
+    }
+
+    /* Diagonal accent stripe */
+    .hero-stripe {
+      position: absolute;
+      top: -100px;
+      right: -80px;
+      width: 500px;
+      height: 900px;
+      background: var(--pt-gold);
+      opacity: 0.04;
+      transform: rotate(20deg);
+    }
+    .hero-stripe-2 {
+      position: absolute;
+      bottom: -100px;
+      left: -80px;
+      width: 300px;
+      height: 600px;
+      background: var(--pt-red);
+      opacity: 0.06;
+      transform: rotate(20deg);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 0 1rem;
+    }
+
+    .hero-eyebrow {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 600;
+      font-size: 0.85rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--pt-gold);
+      margin-bottom: 1.2rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.3s forwards;
+    }
+
+    .hero-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(5rem, 15vw, 13rem);
+      line-height: 0.88;
+      letter-spacing: 0.03em;
+      color: var(--pt-offwhite);
+      margin-bottom: 0.1em;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.5s forwards;
+    }
+    .hero-title .gold { color: var(--pt-gold); }
+    .hero-title .outline {
+      -webkit-text-stroke: 2px var(--pt-gold);
+      color: transparent;
+    }
+
+    .hero-tagline {
+      font-family: 'Barlow', sans-serif;
+      font-weight: 300;
+      font-style: italic;
+      font-size: clamp(1rem, 2.5vw, 1.5rem);
+      letter-spacing: 0.06em;
+      color: rgba(240,237,230,0.65);
+      margin-top: 1.2rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.7s forwards;
+    }
+
+    .hero-actions {
+      margin-top: 2.5rem;
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.9s forwards;
+    }
+
+    .btn-prime {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      background: var(--pt-gold);
+      color: var(--pt-black);
+      border: none;
+      padding: 1rem 2.5rem;
+      clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+      transition: all 0.25s ease;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-prime:hover {
+      background: #fff;
+      transform: translateY(-2px) scale(1.02);
+      color: var(--pt-black);
+    }
+
+    .btn-ghost {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 600;
+      font-size: 0.9rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      background: transparent;
+      color: var(--pt-offwhite);
+      border: 1px solid rgba(240,237,230,0.35);
+      padding: 1rem 2.5rem;
+      clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+      transition: all 0.25s ease;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-ghost:hover {
+      border-color: var(--pt-gold);
+      color: var(--pt-gold);
+      transform: translateY(-2px);
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 1.3s forwards;
+    }
+    .scroll-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: rgba(240,237,230,0.4);
+    }
+    .scroll-line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, rgba(245,200,66,0.7), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 1; transform: scaleY(1); }
+      50% { opacity: 0.4; transform: scaleY(0.7); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== TICKER ===== */
+    .ticker-wrap {
+      background: var(--pt-gold);
+      overflow: hidden;
+      padding: 0.7rem 0;
+      border-top: 2px solid var(--pt-gold-dark);
+      border-bottom: 2px solid var(--pt-gold-dark);
+    }
+    .ticker {
+      display: flex;
+      animation: tickerScroll 25s linear infinite;
+      white-space: nowrap;
+    }
+    .ticker-item {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.1rem;
+      letter-spacing: 0.15em;
+      color: var(--pt-black);
+      padding: 0 2.5rem;
+    }
+    .ticker-dot {
+      color: var(--pt-red);
+      margin: 0 0.3rem;
+    }
+    @keyframes tickerScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ===== SECTION HEADER ===== */
+    .section-header {
+      margin-bottom: 3rem;
+    }
+    .section-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 600;
+      font-size: 0.75rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--pt-gold);
+      margin-bottom: 0.6rem;
+      display: block;
+    }
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3rem, 7vw, 5.5rem);
+      line-height: 0.9;
+      letter-spacing: 0.03em;
+      color: var(--pt-offwhite);
+    }
+    .section-title .accent { color: var(--pt-gold); }
+
+    /* ===== SERVICES ===== */
+    .services-section {
+      background: var(--pt-charcoal);
+      padding: 6rem 0;
+    }
+
+    .service-card {
+      background: var(--pt-smoke);
+      border: 1px solid rgba(245,200,66,0.1);
+      padding: 2.5rem 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.3s ease, transform 0.3s ease;
+      height: 100%;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 3px;
+      height: 100%;
+      background: var(--pt-gold);
+      transform: scaleY(0);
+      transform-origin: bottom;
+      transition: transform 0.4s ease;
+    }
+    .service-card:hover::before { transform: scaleY(1); }
+    .service-card:hover {
+      border-color: rgba(245,200,66,0.35);
+      transform: translateY(-4px);
+    }
+
+    .service-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 4rem;
+      color: rgba(245,200,66,0.12);
+      line-height: 1;
+      margin-bottom: 1rem;
+      transition: color 0.3s;
+    }
+    .service-card:hover .service-num { color: rgba(245,200,66,0.25); }
+
+    .service-icon {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .service-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 1.5rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--pt-offwhite);
+      margin-bottom: 0.8rem;
+    }
+
+    .service-desc {
+      font-size: 0.9rem;
+      line-height: 1.7;
+      color: rgba(240,237,230,0.55);
+      font-weight: 300;
+    }
+
+    /* ===== WHY US ===== */
+    .why-section {
+      background: var(--pt-black);
+      padding: 6rem 0;
+    }
+
+    .stat-block {
+      border-left: 2px solid var(--pt-gold);
+      padding-left: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+    .stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 4rem;
+      color: var(--pt-gold);
+      line-height: 1;
+    }
+    .stat-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 600;
+      font-size: 0.8rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(240,237,230,0.5);
+      margin-top: 0.2rem;
+    }
+
+    .why-list {
+      list-style: none;
+      padding: 0;
+    }
+    .why-list li {
+      padding: 1.1rem 0;
+      border-bottom: 1px solid rgba(245,200,66,0.1);
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      font-size: 0.95rem;
+      color: rgba(240,237,230,0.75);
+      line-height: 1.6;
+    }
+    .why-list li:last-child { border-bottom: none; }
+    .why-check {
+      width: 20px;
+      height: 20px;
+      background: var(--pt-gold);
+      clip-path: polygon(4px 0, 100% 0, calc(100% - 4px) 100%, 0 100%);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+    .why-check::after {
+      content: '✓';
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--pt-black);
+    }
+    .why-list strong {
+      color: var(--pt-offwhite);
+      font-weight: 600;
+    }
+
+    /* ===== SERVICE AREAS ===== */
+    .areas-section {
+      background: var(--pt-charcoal);
+      padding: 6rem 0;
+    }
+
+    .area-pill {
+      display: inline-block;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 600;
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--pt-offwhite);
+      background: var(--pt-smoke);
+      border: 1px solid rgba(245,200,66,0.15);
+      padding: 0.55rem 1.3rem;
+      margin: 0.3rem;
+      clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+      transition: all 0.2s ease;
+      cursor: default;
+    }
+    .area-pill:hover, .area-pill.active {
+      background: var(--pt-gold);
+      color: var(--pt-black);
+      border-color: var(--pt-gold);
+    }
+
+    /* ===== EVENTS ===== */
+    .events-section {
+      background: var(--pt-black);
+      padding: 6rem 0;
+    }
+
+    .event-card {
+      position: relative;
+      background: var(--pt-smoke);
+      padding: 2rem;
+      overflow: hidden;
+      height: 100%;
+      transition: transform 0.3s ease;
+    }
+    .event-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--pt-gold), var(--pt-red));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+    .event-card:hover::after { transform: scaleX(1); }
+    .event-card:hover { transform: translateY(-4px); }
+
+    .event-emoji { font-size: 2.5rem; margin-bottom: 1rem; display: block; }
+    .event-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 1.3rem;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--pt-offwhite);
+      margin-bottom: 0.5rem;
+    }
+    .event-desc {
+      font-size: 0.88rem;
+      color: rgba(240,237,230,0.5);
+      font-weight: 300;
+      line-height: 1.6;
+    }
+
+    /* ===== CONTACT ===== */
+    .contact-section {
+      background: var(--pt-smoke);
+      padding: 6rem 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .contact-section::before {
+      content: 'BOOK';
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 25vw;
+      color: rgba(245,200,66,0.03);
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .contact-box {
+      background: var(--pt-charcoal);
+      border: 1px solid rgba(245,200,66,0.15);
+      padding: 3rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .contact-form .form-control,
+    .contact-form .form-select {
+      background: var(--pt-smoke);
+      border: 1px solid rgba(245,200,66,0.15);
+      color: var(--pt-offwhite);
+      font-family: 'Barlow', sans-serif;
+      font-size: 0.9rem;
+      padding: 0.8rem 1rem;
+      border-radius: 0;
+      transition: border-color 0.2s;
+    }
+    .contact-form .form-control:focus,
+    .contact-form .form-select:focus {
+      background: var(--pt-smoke);
+      border-color: var(--pt-gold);
+      color: var(--pt-offwhite);
+      box-shadow: 0 0 0 2px rgba(245,200,66,0.1);
+    }
+    .contact-form .form-control::placeholder { color: rgba(240,237,230,0.3); }
+    .contact-form .form-select option { background: var(--pt-smoke); }
+    .contact-form label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 600;
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(240,237,230,0.5);
+      margin-bottom: 0.4rem;
+    }
+
+    .contact-info-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.2rem;
+      margin-bottom: 2rem;
+    }
+    .contact-info-icon {
+      width: 44px;
+      height: 44px;
+      background: rgba(245,200,66,0.1);
+      border: 1px solid rgba(245,200,66,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .contact-info-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 600;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(240,237,230,0.4);
+      margin-bottom: 0.3rem;
+    }
+    .contact-info-value {
+      font-size: 0.95rem;
+      color: var(--pt-offwhite);
+    }
+    .contact-info-value a {
+      color: var(--pt-gold);
+      text-decoration: none;
+    }
+    .contact-info-value a:hover { text-decoration: underline; }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      background: var(--pt-black);
+      border-top: 1px solid rgba(245,200,66,0.12);
+      padding: 2.5rem 0;
+    }
+    .footer-brand {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.8rem;
+      color: var(--pt-gold);
+      letter-spacing: 0.08em;
+    }
+    .footer-brand span { color: rgba(240,237,230,0.5); }
+    .footer-meta {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      color: rgba(240,237,230,0.3);
+    }
+    .footer-links a {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(240,237,230,0.35);
+      text-decoration: none;
+      margin-left: 1.5rem;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--pt-gold); }
+
+    /* ===== MOBILE ===== */
+    @media (max-width: 768px) {
+      .navbar { padding: 1rem; }
+      .hero-title { line-height: 0.92; }
+      .contact-box { padding: 2rem 1.5rem; }
+      .footer-links { margin-top: 1rem; }
+      .footer-links a { margin-left: 0; margin-right: 1rem; }
+    }
+
+    /* ===== AGE GATE ===== */
+    .age-gate {
+      position: fixed;
+      inset: 0;
+      background: rgba(10,10,10,0.97);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(4px);
+    }
+    .age-gate-box {
+      background: var(--pt-charcoal);
+      border: 1px solid rgba(245,200,66,0.2);
+      padding: 3.5rem 3rem;
+      max-width: 480px;
+      width: 90%;
+      text-align: center;
+    }
+    .age-gate-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.5rem;
+      color: var(--pt-gold);
+      letter-spacing: 0.08em;
+      margin-bottom: 1.5rem;
+    }
+    .age-gate-logo span { color: var(--pt-offwhite); }
+    .age-gate-headline {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 1.2rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--pt-offwhite);
+      margin-bottom: 0.7rem;
+    }
+    .age-gate-sub {
+      font-size: 0.88rem;
+      color: rgba(240,237,230,0.45);
+      margin-bottom: 2rem;
+      line-height: 1.6;
+    }
+    .age-gate-legal {
+      font-size: 0.72rem;
+      color: rgba(240,237,230,0.25);
+      margin-top: 1.5rem;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+
+<!-- AGE GATE -->
+<div class="age-gate" id="ageGate">
+  <div class="age-gate-box">
+    <div class="age-gate-logo">PrimeTime<span>Strippers</span></div>
+    <div class="age-gate-headline">Adults Only — 18+</div>
+    <p class="age-gate-sub">This website contains adult entertainment content intended for mature audiences only. You must be 18 years of age or older to enter.</p>
+    <div class="d-flex gap-3 justify-content-center">
+      <button class="btn-prime" onclick="enterSite()" style="font-size:0.85rem; padding:0.85rem 2rem;">Yes, I'm 18+</button>
+      <a href="https://www.google.com" class="btn-ghost" style="font-size:0.85rem; padding:0.85rem 2rem; text-decoration:none;">No, Exit</a>
+    </div>
+    <p class="age-gate-legal">By clicking "Yes, I'm 18+" you confirm you are of legal age to view adult content in your jurisdiction and agree to our terms of use.</p>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg" id="mainNav">
+  <div class="container">
+    <a class="navbar-brand" href="#">PrimeTime<span>Strippers</span></a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" style="color: var(--pt-gold);">
+      <span style="font-size:1.5rem;">☰</span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navMenu">
+      <ul class="navbar-nav align-items-center gap-1">
+        <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="#events">Events</a></li>
+        <li class="nav-item"><a class="nav-link" href="#areas">Service Area</a></li>
+        <li class="nav-item"><a class="nav-link" href="#why">Why Us</a></li>
+        <li class="nav-item ms-2"><a class="nav-cta nav-link" href="#contact">Book Now</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-stripe"></div>
+  <div class="hero-stripe-2"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Virginia's Premier Adult Entertainment</p>
+    <h1 class="hero-title">
+      <div>Prime</div>
+      <div class="gold">Time</div>
+      <div class="outline">Strippers</div>
+    </h1>
+    <p class="hero-tagline">When the night deserves the absolute best</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-prime">Book Your Show</a>
+      <a href="#services" class="btn-ghost">View Services</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span class="scroll-label">Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap" aria-hidden="true">
+  <div class="ticker" id="tickerInner">
+    <span class="ticker-item">Bachelorette Parties <span class="ticker-dot">★</span></span>
+    <span class="ticker-item">Birthday Celebrations <span class="ticker-dot">★</span></span>
+    <span class="ticker-item">Private Events <span class="ticker-dot">★</span></span>
+    <span class="ticker-item">Girls Night Out <span class="ticker-dot">★</span></span>
+    <span class="ticker-item">Corporate Events <span class="ticker-dot">★</span></span>
+    <span class="ticker-item">Divorce Parties <span class="ticker-dot">★</span></span>
+    <span class="ticker-item">Virginia Beach <span class="ticker-dot">★</span></span>
+    <span class="ticker-item">Richmond <span class="ticker-dot">★</span></span>
+    <span class="ticker-item">Norfolk <span class="ticker-dot">★</span></span>
+    <span class="ticker-item">Northern Virginia <span class="ticker-dot">★</span></span>
+    <!-- Duplicate for seamless loop -->
+    <span class="ticker-item">Bachelorette Parties <span class="ticker-dot">★</span></span>
+    <span class="ticker-item">Birthday Celebrations <span class="ticker-dot">★</span></span>
+    <span class="ticker-item">Private Events <span class="ticker-dot">★</span></span>
+    <span class="ticker-item">Girls Night Out <span class="ticker-dot">★</span></span>
+    <span class="ticker-item">Corporate Events <span class="ticker-dot">★</span></span>
+    <span class="ticker-item">Divorce Parties <span class="ticker-dot">★</span></span>
+    <span class="ticker-item">Virginia Beach <span class="ticker-dot">★</span></span>
+    <span class="ticker-item">Richmond <span class="ticker-dot">★</span></span>
+    <span class="ticker-item">Norfolk <span class="ticker-dot">★</span></span>
+    <span class="ticker-item">Northern Virginia <span class="ticker-dot">★</span></span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services-section" id="services">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">What We Offer</span>
+      <h2 class="section-title">Our <span class="accent">Services</span></h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-3">
+        <div class="service-card">
+          <div class="service-num">01</div>
+          <div class="service-icon">🕺</div>
+          <div class="service-name">Male Entertainers</div>
+          <p class="service-desc">Our top-tier male performers bring the heat to your bachelorette, birthday, or private event. Fully customizable shows tailored to your group.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="service-card">
+          <div class="service-num">02</div>
+          <div class="service-icon">💃</div>
+          <div class="service-name">Female Entertainers</div>
+          <p class="service-desc">Stunning female performers for bachelor parties, stag nights, and private events. Classy, professional, and unforgettable entertainment.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="service-card">
+          <div class="service-num">03</div>
+          <div class="service-icon">🎭</div>
+          <div class="service-name">Full Show Packages</div>
+          <p class="service-desc">Multi-performer revue shows with full choreography, costumes, and audience interaction. Perfect for larger venues and group events.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="service-card">
+          <div class="service-num">04</div>
+          <div class="service-icon">🏠</div>
+          <div class="service-name">At-Home Shows</div>
+          <p class="service-desc">We come to you — homes, hotels, Airbnbs, and event spaces across Virginia. No venue? No problem. We bring the party to your door.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTS -->
+<section class="events-section" id="events">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">Perfect For</span>
+      <h2 class="section-title">Every <span class="accent">Occasion</span></h2>
+    </div>
+    <div class="row g-3">
+      <div class="col-sm-6 col-lg-4">
+        <div class="event-card">
+          <span class="event-emoji">💍</span>
+          <div class="event-name">Bachelorette Parties</div>
+          <p class="event-desc">Make the bride's last fling legendary. Our entertainers know how to make the night absolutely unforgettable.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-4">
+        <div class="event-card">
+          <span class="event-emoji">🎂</span>
+          <div class="event-name">Birthday Bashes</div>
+          <p class="event-desc">Milestone birthdays deserve milestone entertainment. 21st, 30th, 40th, 50th — age is just a number, the fun is everything.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-4">
+        <div class="event-card">
+          <span class="event-emoji">🥂</span>
+          <div class="event-name">Girls Night Out</div>
+          <p class="event-desc">Grab the crew and let loose. Our performers turn any girls night into an epic night you'll be talking about for years.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-4">
+        <div class="event-card">
+          <span class="event-emoji">🤵</span>
+          <div class="event-name">Bachelor Parties</div>
+          <p class="event-desc">The groom's final night of freedom deserves to go out with a bang. Our female entertainers deliver the ultimate sendoff.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-4">
+        <div class="event-card">
+          <span class="event-emoji">🎉</span>
+          <div class="event-name">Private Parties</div>
+          <p class="event-desc">Any reason is a good reason. Housewarming, divorce party, just-because — we're ready when you are.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-4">
+        <div class="event-card">
+          <span class="event-emoji">🏢</span>
+          <div class="event-name">Special Events</div>
+          <p class="event-desc">Nightclub appearances, charity fundraisers, themed events — our performers are professionals who know how to work a crowd.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why-section" id="why">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-5">
+        <span class="section-label">The Difference</span>
+        <h2 class="section-title mb-4">Why <span class="accent">PrimeTime</span></h2>
+        <div class="row g-0">
+          <div class="col-6">
+            <div class="stat-block">
+              <div class="stat-num">500+</div>
+              <div class="stat-label">Shows Performed</div>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="stat-block">
+              <div class="stat-num">100%</div>
+              <div class="stat-label">Satisfaction Rate</div>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="stat-block">
+              <div class="stat-num">24hr</div>
+              <div class="stat-label">Booking Response</div>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="stat-block">
+              <div class="stat-num">VA</div>
+              <div class="stat-label">Statewide Coverage</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-7">
+        <ul class="why-list">
+          <li>
+            <span class="why-check"></span>
+            <div><strong>Vetted & Professional Entertainers</strong> — Every performer is carefully screened, professional, and experienced. We don't send amateurs to your party.</div>
+          </li>
+          <li>
+            <span class="why-check"></span>
+            <div><strong>Fully Customizable Shows</strong> — Tell us your vibe, your theme, your group size. We build the show around you, not the other way around.</div>
+          </li>
+          <li>
+            <span class="why-check"></span>
+            <div><strong>Discreet & Confidential</strong> — Your privacy matters. We show up professionally, perform, and leave. Total discretion guaranteed.</div>
+          </li>
+          <li>
+            <span class="why-check"></span>
+            <div><strong>Statewide Virginia Coverage</strong> — Virginia Beach, Richmond, Norfolk, Northern Virginia, Hampton Roads, Charlottesville, and everywhere in between.</div>
+          </li>
+          <li>
+            <span class="why-check"></span>
+            <div><strong>Fast, Easy Booking</strong> — Email us and get a response fast. No endless back-and-forth. Just lock in your date and get excited.</div>
+          </li>
+          <li>
+            <span class="why-check"></span>
+            <div><strong>Safe, Legal, & Insured</strong> — All shows comply with local laws and regulations. You're in good hands with PrimeTime.</div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICE AREAS -->
+<section class="areas-section" id="areas">
+  <div class="container">
+    <div class="section-header text-center">
+      <span class="section-label">We Come To You</span>
+      <h2 class="section-title">Serving All of <span class="accent">Virginia</span></h2>
+    </div>
+    <div class="text-center">
+      <span class="area-pill active">Virginia Beach</span>
+      <span class="area-pill">Norfolk</span>
+      <span class="area-pill">Chesapeake</span>
+      <span class="area-pill">Hampton Roads</span>
+      <span class="area-pill">Richmond</span>
+      <span class="area-pill">Northern Virginia</span>
+      <span class="area-pill">Arlington</span>
+      <span class="area-pill">Alexandria</span>
+      <span class="area-pill">Fairfax</span>
+      <span class="area-pill">Charlottesville</span>
+      <span class="area-pill">Roanoke</span>
+      <span class="area-pill">Newport News</span>
+      <span class="area-pill">Hampton</span>
+      <span class="area-pill">Suffolk</span>
+      <span class="area-pill">Portsmouth</span>
+      <span class="area-pill">Williamsburg</span>
+      <span class="area-pill">Fredericksburg</span>
+      <span class="area-pill">Manassas</span>
+      <span class="area-pill">Lynchburg</span>
+      <span class="area-pill">Winchester</span>
+      <span class="area-pill">Statewide</span>
+    </div>
+    <p class="text-center mt-4" style="color: rgba(240,237,230,0.4); font-size: 0.88rem; font-family: 'Barlow Condensed', sans-serif; letter-spacing: 0.1em;">
+      Don't see your city? Email us — we travel statewide and to surrounding areas.
+    </p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="container">
+    <div class="row g-5 align-items-start">
+      <div class="col-lg-5">
+        <span class="section-label">Get In Touch</span>
+        <h2 class="section-title mb-2">Book <span class="accent">Your</span> Show</h2>
+        <p style="color: rgba(240,237,230,0.5); font-weight: 300; margin-bottom: 3rem; line-height: 1.8; font-size: 0.95rem;">
+          Ready to make it a night nobody forgets? Fill out the form or email us directly. We respond fast and we'll have you squared away in no time.
+        </p>
+        <div class="contact-info-item">
+          <div class="contact-info-icon">✉️</div>
+          <div>
+            <div class="contact-info-label">Email</div>
+            <div class="contact-info-value"><a href="mailto:info@primetimestrippers.com">info@primetimestrippers.com</a></div>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-info-icon">📍</div>
+          <div>
+            <div class="contact-info-label">Service Area</div>
+            <div class="contact-info-value">All of Virginia, Statewide</div>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-info-icon">⏱️</div>
+          <div>
+            <div class="contact-info-label">Response Time</div>
+            <div class="contact-info-value">Within 24 Hours</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-7">
+        <div class="contact-box">
+          <form class="contact-form" onsubmit="handleSubmit(event)">
+            <div class="row g-3">
+              <div class="col-sm-6">
+                <label for="fname">First Name</label>
+                <input type="text" class="form-control" id="fname" placeholder="Your name" required />
+              </div>
+              <div class="col-sm-6">
+                <label for="email">Email Address</label>
+                <input type="email" class="form-control" id="email" placeholder="you@example.com" required />
+              </div>
+              <div class="col-sm-6">
+                <label for="event-type">Event Type</label>
+                <select class="form-select" id="event-type" required>
+                  <option value="" disabled selected>Select event type</option>
+                  <option>Bachelorette Party</option>
+                  <option>Bachelor Party</option>
+                  <option>Birthday Party</option>
+                  <option>Girls Night Out</option>
+                  <option>Private Party</option>
+                  <option>Special Event</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="col-sm-6">
+                <label for="performer">Entertainer Type</label>
+                <select class="form-select" id="performer" required>
+                  <option value="" disabled selected>Male or Female?</option>
+                  <option>Male Entertainer(s)</option>
+                  <option>Female Entertainer(s)</option>
+                  <option>Both / Mixed</option>
+                </select>
+              </div>
+              <div class="col-sm-6">
+                <label for="event-date">Event Date</label>
+                <input type="date" class="form-control" id="event-date" required />
+              </div>
+              <div class="col-sm-6">
+                <label for="city">City / Location</label>
+                <input type="text" class="form-control" id="city" placeholder="Virginia Beach, Richmond..." required />
+              </div>
+              <div class="col-12">
+                <label for="guests">Approximate Guest Count</label>
+                <select class="form-select" id="guests">
+                  <option value="" disabled selected>How many guests?</option>
+                  <option>1–5 guests</option>
+                  <option>6–10 guests</option>
+                  <option>11–20 guests</option>
+                  <option>21–40 guests</option>
+                  <option>40+ guests</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label for="message">Tell Us More (Optional)</label>
+                <textarea class="form-control" id="message" rows="4" placeholder="Theme, special requests, questions..."></textarea>
+              </div>
+              <div class="col-12 mt-2">
+                <button type="submit" class="btn-prime w-100" style="clip-path: none; padding: 1rem; font-size: 0.95rem;">
+                  Send Booking Request →
+                </button>
+              </div>
+              <div class="col-12">
+                <p style="font-size: 0.75rem; color: rgba(240,237,230,0.25); text-align: center; margin: 0; font-family: 'Barlow Condensed', sans-serif; letter-spacing: 0.05em;">
+                  By submitting you confirm you are 18+ and agree to our terms. All info is kept strictly confidential.
+                </p>
+              </div>
+            </div>
+          </form>
+          <!-- Success message (hidden) -->
+          <div id="formSuccess" style="display:none; text-align:center; padding: 3rem 2rem;">
+            <div style="font-size: 3rem; margin-bottom: 1rem;">🎉</div>
+            <div style="font-family: 'Bebas Neue', sans-serif; font-size: 2rem; color: var(--pt-gold); letter-spacing: 0.05em; margin-bottom: 0.5rem;">Request Sent!</div>
+            <p style="color: rgba(240,237,230,0.6); font-size: 0.9rem; line-height: 1.7;">Thanks for reaching out. We'll be in touch within 24 hours to confirm your booking details. Get ready for an epic night!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="d-flex flex-column flex-md-row align-items-center justify-content-between gap-3">
+      <div>
+        <div class="footer-brand">PrimeTime<span>Strippers</span></div>
+        <div class="footer-meta mt-1">Virginia's Premier Adult Entertainment · 18+ Only</div>
+      </div>
+      <div class="footer-links">
+        <a href="#services">Services</a>
+        <a href="#events">Events</a>
+        <a href="#areas">Areas</a>
+        <a href="#contact">Book Now</a>
+        <a href="mailto:info@primetimestrippers.com">Contact</a>
+      </div>
+    </div>
+    <hr style="border-color: rgba(245,200,66,0.08); margin: 1.5rem 0;" />
+    <p style="font-size: 0.72rem; color: rgba(240,237,230,0.2); text-align:center; font-family: 'Barlow Condensed', sans-serif; letter-spacing: 0.08em;">
+      &copy; 2025 PrimeTime Strippers. All rights reserved. For adult entertainment bookings in Virginia. Must be 18+ to use this site or book services. All performers are legal adults.
+    </p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Age gate
+  function enterSite() {
+    document.getElementById('ageGate').style.display = 'none';
+    sessionStorage.setItem('ageVerified', '1');
+  }
+  if (sessionStorage.getItem('ageVerified')) {
+    document.getElementById('ageGate').style.display = 'none';
+  }
+
+  // Navbar scroll
+  window.addEventListener('scroll', () => {
+    document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  // Area pill toggle
+  document.querySelectorAll('.area-pill').forEach(pill => {
+    pill.addEventListener('click', () => {
+      document.querySelectorAll('.area-pill').forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+    });
+  });
+
+  // Form submit demo
+  function handleSubmit(e) {
+    e.preventDefault();
+    e.target.style.display = 'none';
+    document.getElementById('formSuccess').style.display = 'block';
+  }
+
+  // Animate stats on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.service-card, .event-card, .stat-block').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
