@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book Now | PrimeTime Strippers — Virginia's #1 Adult Entertainment</title>
+  <meta name="description" content="Book Virginia's top male and female entertainers for your bachelorette party, birthday, or private event. Fast response, statewide coverage." />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@300;400;600;700&family=Barlow:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --pt-gold: #F5C842;
+      --pt-gold-dark: #C9981A;
+      --pt-black: #0A0A0A;
+      --pt-charcoal: #141414;
+      --pt-smoke: #1E1E1E;
+      --pt-red: #D63030;
+      --pt-offwhite: #F0EDE6;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: var(--pt-black);
+      color: var(--pt-offwhite);
+      font-family: 'Barlow', sans-serif;
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--pt-black); }
+    ::-webkit-scrollbar-thumb { background: var(--pt-gold); border-radius: 2px; }
+
+    /* ===== NAV ===== */
+    .navbar {
+      background: transparent;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+      padding: 1.2rem 2rem;
+      transition: background 0.4s ease;
+    }
+    .navbar.scrolled {
+      background: rgba(10,10,10,0.95);
+      border-bottom: 1px solid rgba(245,200,66,0.2);
+    }
+    .navbar-brand {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      letter-spacing: 0.08em;
+      color: var(--pt-gold) !important;
+      text-shadow: 0 0 30px rgba(245,200,66,0.4);
+    }
+    .navbar-brand span { color: var(--pt-offwhite); }
+    .nav-link {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      color: var(--pt-offwhite) !important;
+      margin: 0 0.5rem;
+      position: relative;
+      transition: color 0.2s;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--pt-gold);
+      transition: width 0.3s ease;
+    }
+    .nav-link:hover { color: var(--pt-gold) !important; }
+    .nav-link:hover::after { width: 100%; }
+    .nav-link.active-page { color: var(--pt-gold) !important; }
+    .nav-link.active-page::after { width: 100%; }
+    .nav-cta {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      background: var(--pt-gold);
+      color: var(--pt-black) !important;
+      padding: 0.5rem 1.2rem;
+      border-radius: 0;
+      clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+      transition: background 0.2s, transform 0.2s;
+    }
+    .nav-cta:hover { background: #fff; transform: translateY(-1px); }
+    .nav-cta::after { display: none; }
+
+    /* ===== PAGE HERO ===== */
+    .page-hero {
+      min-height: 55vh;
+      display: flex;
+      align-items: flex-end;
+      padding-bottom: 5rem;
+      padding-top: 8rem;
+      position: relative;
+      overflow: hidden;
+      background: var(--pt-black);
+    }
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(245,200,66,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(245,200,66,0.05) 1px, transparent 1px);
+      background-size: 60px 60px;
+      animation: gridScroll 20s linear infinite;
+    }
+    @keyframes gridScroll {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(60px); }
+    }
+    .hero-bg-text {
+      position: absolute;
+      bottom: -2rem;
+      left: -1rem;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(10rem, 25vw, 22rem);
+      color: rgba(245,200,66,0.03);
+      line-height: 1;
+      white-space: nowrap;
+      pointer-events: none;
+      user-select: none;
+    }
+    .hero-stripe {
+      position: absolute;
+      top: -80px;
+      right: -60px;
+      width: 400px;
+      height: 800px;
+      background: var(--pt-gold);
+      opacity: 0.035;
+      transform: rotate(20deg);
+    }
+    .page-hero-content { position: relative; z-index: 2; }
+
+    .breadcrumb-nav {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: rgba(240,237,230,0.35);
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.2s forwards;
+    }
+    .breadcrumb-nav a { color: var(--pt-gold); text-decoration: none; }
+    .breadcrumb-nav a:hover { text-decoration: underline; }
+
+    .page-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(4rem, 12vw, 10rem);
+      line-height: 0.88;
+      letter-spacing: 0.03em;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.4s forwards;
+    }
+    .page-title .gold { color: var(--pt-gold); }
+
+    .page-subtitle {
+      font-family: 'Barlow', sans-serif;
+      font-weight: 300;
+      font-style: italic;
+      font-size: clamp(1rem, 2vw, 1.3rem);
+      color: rgba(240,237,230,0.5);
+      margin-top: 1.2rem;
+      letter-spacing: 0.04em;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.6s forwards;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(25px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .gold-line {
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--pt-gold) 0%, var(--pt-red) 50%, transparent 100%);
+    }
+
+    /* ===== SECTION LABELS ===== */
+    .section-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 600;
+      font-size: 0.75rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--pt-gold);
+      margin-bottom: 0.6rem;
+      display: block;
+    }
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      line-height: 0.9;
+      letter-spacing: 0.03em;
+      color: var(--pt-offwhite);
+    }
+    .section-title .accent { color: var(--pt-gold); }
+
+    /* ===== MAIN CONTACT SECTION ===== */
+    .contact-main {
+      background: var(--pt-charcoal);
+      padding: 6rem 0;
+    }
+
+    /* ===== FORM STYLES ===== */
+    .form-wrap {
+      background: var(--pt-smoke);
+      border: 1px solid rgba(245,200,66,0.12);
+      padding: 3rem;
+      position: relative;
+    }
+    /* Gold corner accent */
+    .form-wrap::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 60px;
+      height: 3px;
+      background: var(--pt-gold);
+    }
+    .form-wrap::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 3px;
+      height: 60px;
+      background: var(--pt-gold);
+    }
+
+    .form-step {
+      display: none;
+    }
+    .form-step.active {
+      display: block;
+      animation: stepIn 0.35s ease forwards;
+    }
+    @keyframes stepIn {
+      from { opacity: 0; transform: translateX(15px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    /* Step progress indicator */
+    .step-progress {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      margin-bottom: 2.5rem;
+    }
+    .step-dot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      flex: 1;
+      cursor: default;
+    }
+    .step-dot-circle {
+      width: 32px;
+      height: 32px;
+      background: var(--pt-black);
+      border: 1px solid rgba(245,200,66,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 0.95rem;
+      color: rgba(240,237,230,0.3);
+      clip-path: polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%);
+      transition: all 0.3s;
+      position: relative;
+      z-index: 1;
+    }
+    .step-dot.active .step-dot-circle {
+      background: var(--pt-gold);
+      color: var(--pt-black);
+      border-color: var(--pt-gold);
+    }
+    .step-dot.done .step-dot-circle {
+      background: rgba(245,200,66,0.15);
+      color: var(--pt-gold);
+      border-color: rgba(245,200,66,0.4);
+    }
+    .step-dot-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(240,237,230,0.3);
+      transition: color 0.3s;
+      text-align: center;
+    }
+    .step-dot.active .step-dot-label { color: var(--pt-gold); }
+    .step-dot.done .step-dot-label { color: rgba(245,200,66,0.6); }
+
+    .step-connector {
+      flex: 1;
+      height: 1px;
+      background: rgba(245,200,66,0.12);
+      margin-bottom: 1.4rem;
+      position: relative;
+      transition: background 0.3s;
+    }
+    .step-connector.filled { background: rgba(245,200,66,0.35); }
+
+    /* Form fields */
+    .form-control,
+    .form-select {
+      background: var(--pt-black) !important;
+      border: 1px solid rgba(245,200,66,0.12) !important;
+      color: var(--pt-offwhite) !important;
+      font-family: 'Barlow', sans-serif;
+      font-size: 0.92rem;
+      padding: 0.85rem 1rem;
+      border-radius: 0 !important;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .form-control:focus,
+    .form-select:focus {
+      border-color: var(--pt-gold) !important;
+      box-shadow: 0 0 0 2px rgba(245,200,66,0.08) !important;
+      outline: none;
+    }
+    .form-control::placeholder { color: rgba(240,237,230,0.2) !important; }
+    .form-select option { background: var(--pt-smoke); color: var(--pt-offwhite); }
+    .form-control.is-invalid,
+    .form-select.is-invalid {
+      border-color: var(--pt-red) !important;
+    }
+
+    label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 600;
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(240,237,230,0.45);
+      margin-bottom: 0.4rem;
+      display: block;
+    }
+
+    /* Step heading */
+    .step-heading {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      letter-spacing: 0.04em;
+      color: var(--pt-offwhite);
+      margin-bottom: 0.3rem;
+    }
+    .step-sub {
+      font-size: 0.85rem;
+      color: rgba(240,237,230,0.35);
+      font-weight: 300;
+      margin-bottom: 2rem;
+      font-style: italic;
+    }
+
+    /* Entertainer type selector */
+    .type-selector {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 0.6rem;
+      margin-top: 0.4rem;
+    }
+    @media (max-width: 480px) { .type-selector { grid-template-columns: 1fr; } }
+
+    .type-option {
+      border: 1px solid rgba(245,200,66,0.12);
+      background: var(--pt-black);
+      padding: 1.2rem 1rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+      user-select: none;
+    }
+    .type-option:hover {
+      border-color: rgba(245,200,66,0.3);
+      background: rgba(245,200,66,0.04);
+    }
+    .type-option.selected {
+      border-color: var(--pt-gold);
+      background: rgba(245,200,66,0.08);
+    }
+    .type-option-icon { font-size: 1.6rem; display: block; margin-bottom: 0.5rem; }
+    .type-option-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(240,237,230,0.6);
+      transition: color 0.2s;
+    }
+    .type-option.selected .type-option-label { color: var(--pt-gold); }
+
+    /* Guest count pills */
+    .guest-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.4rem;
+    }
+    .guest-pill {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 600;
+      font-size: 0.82rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: var(--pt-black);
+      border: 1px solid rgba(245,200,66,0.12);
+      color: rgba(240,237,230,0.55);
+      padding: 0.5rem 1.1rem;
+      cursor: pointer;
+      clip-path: polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%);
+      transition: all 0.2s;
+      user-select: none;
+    }
+    .guest-pill:hover { border-color: rgba(245,200,66,0.3); color: var(--pt-offwhite); }
+    .guest-pill.selected { background: rgba(245,200,66,0.1); border-color: var(--pt-gold); color: var(--pt-gold); }
+
+    /* Nav buttons */
+    .btn-prime {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 0.88rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      background: var(--pt-gold);
+      color: var(--pt-black);
+      border: none;
+      padding: 0.95rem 2.2rem;
+      clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+      transition: all 0.25s ease;
+      cursor: pointer;
+      display: inline-block;
+    }
+    .btn-prime:hover {
+      background: #fff;
+      transform: translateY(-2px);
+      color: var(--pt-black);
+    }
+    .btn-prime:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-back {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 600;
+      font-size: 0.82rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      background: transparent;
+      color: rgba(240,237,230,0.4);
+      border: 1px solid rgba(240,237,230,0.15);
+      padding: 0.95rem 1.8rem;
+      clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+    .btn-back:hover { border-color: rgba(240,237,230,0.35); color: var(--pt-offwhite); }
+
+    /* Review summary */
+    .review-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 0.9rem 0;
+      border-bottom: 1px solid rgba(245,200,66,0.07);
+      gap: 1rem;
+    }
+    .review-row:last-child { border-bottom: none; }
+    .review-key {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 600;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(240,237,230,0.35);
+      flex-shrink: 0;
+    }
+    .review-val {
+      font-size: 0.92rem;
+      color: var(--pt-offwhite);
+      text-align: right;
+    }
+    .review-val .gold { color: var(--pt-gold); }
+
+    /* Success state */
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 3rem 2rem;
+      animation: stepIn 0.5s ease forwards;
+    }
+    .success-icon {
+      font-size: 4rem;
+      margin-bottom: 1.5rem;
+      display: block;
+      animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.2s both;
+    }
+    @keyframes popIn {
+      from { transform: scale(0.5); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .success-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3rem;
+      color: var(--pt-gold);
+      letter-spacing: 0.05em;
+      margin-bottom: 0.5rem;
+    }
+    .success-sub {
+      color: rgba(240,237,230,0.55);
+      font-size: 0.92rem;
+      line-height: 1.8;
+      max-width: 380px;
+      margin: 0 auto;
+    }
+
+    /* ===== SIDEBAR INFO ===== */
+    .info-sidebar {
+      position: sticky;
+      top: 6rem;
+    }
+
+    .info-block {
+      background: var(--pt-smoke);
+      border: 1px solid rgba(245,200,66,0.1);
+      padding: 2rem;
+      margin-bottom: 1rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .info-block::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, var(--pt-gold), transparent);
+    }
+
+    .info-block-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--pt-gold);
+      margin-bottom: 1.2rem;
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1.4rem;
+    }
+    .contact-row:last-child { margin-bottom: 0; }
+    .contact-icon {
+      width: 38px;
+      height: 38px;
+      background: rgba(245,200,66,0.08);
+      border: 1px solid rgba(245,200,66,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .contact-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(240,237,230,0.35);
+      margin-bottom: 0.2rem;
+    }
+    .contact-value {
+      font-size: 0.9rem;
+      color: var(--pt-offwhite);
+      line-height: 1.5;
+    }
+    .contact-value a { color: var(--pt-gold); text-decoration: none; }
+    .contact-value a:hover { text-decoration: underline; }
+
+    /* FAQ accordion */
+    .faq-item {
+      border-bottom: 1px solid rgba(245,200,66,0.08);
+    }
+    .faq-item:first-child { border-top: 1px solid rgba(245,200,66,0.08); }
+    .faq-q {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 600;
+      font-size: 0.88rem;
+      letter-spacing: 0.05em;
+      color: var(--pt-offwhite);
+      padding: 1rem 0;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      user-select: none;
+      transition: color 0.2s;
+    }
+    .faq-q:hover { color: var(--pt-gold); }
+    .faq-arrow {
+      font-size: 0.7rem;
+      color: var(--pt-gold);
+      transition: transform 0.3s;
+      flex-shrink: 0;
+    }
+    .faq-item.open .faq-arrow { transform: rotate(180deg); }
+    .faq-a {
+      font-size: 0.83rem;
+      color: rgba(240,237,230,0.5);
+      font-weight: 300;
+      line-height: 1.7;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.3s ease;
+    }
+    .faq-item.open .faq-a {
+      max-height: 200px;
+      padding-bottom: 1rem;
+    }
+
+    /* ===== TICKER ===== */
+    .ticker-wrap {
+      background: var(--pt-gold);
+      overflow: hidden;
+      padding: 0.7rem 0;
+    }
+    .ticker {
+      display: flex;
+      animation: tickerScroll 25s linear infinite;
+      white-space: nowrap;
+    }
+    .ticker-item {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.1rem;
+      letter-spacing: 0.15em;
+      color: var(--pt-black);
+      padding: 0 2.5rem;
+    }
+    .ticker-dot { color: var(--pt-red); margin: 0 0.3rem; }
+    @keyframes tickerScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      background: var(--pt-black);
+      border-top: 1px solid rgba(245,200,66,0.12);
+      padding: 2.5rem 0;
+    }
+    .footer-brand {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.8rem;
+      color: var(--pt-gold);
+      letter-spacing: 0.08em;
+    }
+    .footer-brand span { color: rgba(240,237,230,0.5); }
+    .footer-meta {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      color: rgba(240,237,230,0.3);
+    }
+    .footer-links a {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(240,237,230,0.35);
+      text-decoration: none;
+      margin-left: 1.5rem;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--pt-gold); }
+
+    /* ===== AGE GATE ===== */
+    .age-gate {
+      position: fixed;
+      inset: 0;
+      background: rgba(10,10,10,0.97);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(4px);
+    }
+    .age-gate-box {
+      background: var(--pt-charcoal);
+      border: 1px solid rgba(245,200,66,0.2);
+      padding: 3.5rem 3rem;
+      max-width: 480px;
+      width: 90%;
+      text-align: center;
+    }
+    .age-gate-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.5rem;
+      color: var(--pt-gold);
+      letter-spacing: 0.08em;
+      margin-bottom: 1.5rem;
+    }
+    .age-gate-logo span { color: var(--pt-offwhite); }
+    .age-gate-headline {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 1.2rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--pt-offwhite);
+      margin-bottom: 0.7rem;
+    }
+    .age-gate-sub {
+      font-size: 0.88rem;
+      color: rgba(240,237,230,0.45);
+      margin-bottom: 2rem;
+      line-height: 1.6;
+    }
+    .age-gate-legal {
+      font-size: 0.72rem;
+      color: rgba(240,237,230,0.25);
+      margin-top: 1.5rem;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 768px) {
+      .navbar { padding: 1rem; }
+      .form-wrap { padding: 2rem 1.5rem; }
+      .info-sidebar { position: static; margin-top: 2rem; }
+      .footer-links { margin-top: 1rem; }
+      .footer-links a { margin-left: 0; margin-right: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- AGE GATE -->
+<div class="age-gate" id="ageGate">
+  <div class="age-gate-box">
+    <div class="age-gate-logo">PrimeTime<span>Strippers</span></div>
+    <div class="age-gate-headline">Adults Only — 18+</div>
+    <p class="age-gate-sub">This website contains adult entertainment content intended for mature audiences only. You must be 18 years of age or older to enter.</p>
+    <div class="d-flex gap-3 justify-content-center">
+      <button class="btn-prime" onclick="enterSite()" style="font-size:0.85rem; padding:0.85rem 2rem;">Yes, I'm 18+</button>
+      <a href="https://www.google.com" style="font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:0.85rem;letter-spacing:0.2em;text-transform:uppercase;background:transparent;color:var(--pt-offwhite);border:1px solid rgba(240,237,230,0.35);padding:0.85rem 2rem;clip-path:polygon(12px 0%,100% 0%,calc(100% - 12px) 100%,0% 100%);text-decoration:none;display:inline-block;">No, Exit</a>
+    </div>
+    <p class="age-gate-legal">By clicking "Yes, I'm 18+" you confirm you are of legal age to view adult content in your jurisdiction and agree to our terms of use.</p>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg" id="mainNav">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">PrimeTime<span>Strippers</span></a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" style="color: var(--pt-gold);">
+      <span style="font-size:1.5rem;">☰</span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navMenu">
+      <ul class="navbar-nav align-items-center gap-1">
+        <li class="nav-item"><a class="nav-link" href="index.html#services">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="index.html#events">Events</a></li>
+        <li class="nav-item"><a class="nav-link" href="index.html#areas">Service Area</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        <li class="nav-item ms-2"><a class="nav-cta nav-link active-page" href="contact.html">Book Now</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="hero-grid"></div>
+  <div class="hero-stripe"></div>
+  <div class="hero-bg-text">BOOK</div>
+  <div class="container page-hero-content">
+    <div class="breadcrumb-nav">
+      <a href="index.html">Home</a> &nbsp;/&nbsp; Book Now
+    </div>
+    <h1 class="page-title">
+      <div>Book Your</div>
+      <div class="gold">Show</div>
+    </h1>
+    <p class="page-subtitle">Tell us about your event — we'll take it from there</p>
+  </div>
+</section>
+
+<div class="gold-line"></div>
+
+<!-- TICKER -->
+<div class="ticker-wrap" aria-hidden="true">
+  <div class="ticker">
+    <span class="ticker-item">Bachelorette Parties <span class="ticker-dot">★</span></span>
+    <span class="ticker-item">Birthday Celebrations <span class="ticker-dot">★</span></span>
+    <span class="ticker-item">Private Events <span class="ticker-dot">★</span></span>
+    <span class="ticker-item">Girls Night Out <span class="ticker-dot">★</span></span>
+    <span class="ticker-item">Virginia Beach <span class="ticker-dot">★</span></span>
+    <span class="ticker-item">Richmond <span class="ticker-dot">★</span></span>
+    <span class="ticker-item">Norfolk <span class="ticker-dot">★</span></span>
+    <span class="ticker-item">Northern Virginia <span class="ticker-dot">★</span></span>
+    <span class="ticker-item">Bachelorette Parties <span class="ticker-dot">★</span></span>
+    <span class="ticker-item">Birthday Celebrations <span class="ticker-dot">★</span></span>
+    <span class="ticker-item">Private Events <span class="ticker-dot">★</span></span>
+    <span class="ticker-item">Girls Night Out <span class="ticker-dot">★</span></span>
+    <span class="ticker-item">Virginia Beach <span class="ticker-dot">★</span></span>
+    <span class="ticker-item">Richmond <span class="ticker-dot">★</span></span>
+    <span class="ticker-item">Norfolk <span class="ticker-dot">★</span></span>
+    <span class="ticker-item">Northern Virginia <span class="ticker-dot">★</span></span>
+  </div>
+</div>
+
+<!-- MAIN CONTACT SECTION -->
+<section class="contact-main">
+  <div class="container">
+    <div class="row g-5 align-items-start">
+
+      <!-- FORM COLUMN -->
+      <div class="col-lg-7">
+        <span class="section-label">Booking Request</span>
+        <h2 class="section-title mb-4">Let's Make It <span class="accent">Happen</span></h2>
+
+        <div class="form-wrap">
+
+          <!-- Step progress -->
+          <div class="step-progress" id="stepProgress">
+            <div class="step-dot active" id="dot-1">
+              <div class="step-dot-circle">1</div>
+              <div class="step-dot-label">You</div>
+            </div>
+            <div class="step-connector" id="conn-1"></div>
+            <div class="step-dot" id="dot-2">
+              <div class="step-dot-circle">2</div>
+              <div class="step-dot-label">Event</div>
+            </div>
+            <div class="step-connector" id="conn-2"></div>
+            <div class="step-dot" id="dot-3">
+              <div class="step-dot-circle">3</div>
+              <div class="step-dot-label">Details</div>
+            </div>
+            <div class="step-connector" id="conn-3"></div>
+            <div class="step-dot" id="dot-4">
+              <div class="step-dot-circle">4</div>
+              <div class="step-dot-label">Review</div>
+            </div>
+          </div>
+
+          <!-- STEP 1: Contact info -->
+          <div class="form-step active" id="step-1">
+            <div class="step-heading">About You</div>
+            <p class="step-sub">We keep everything confidential — always.</p>
+            <div class="row g-3">
+              <div class="col-sm-6">
+                <label for="fname">First Name *</label>
+                <input type="text" class="form-control" id="fname" placeholder="Your name" />
+              </div>
+              <div class="col-sm-6">
+                <label for="lname">Last Name</label>
+                <input type="text" class="form-control" id="lname" placeholder="Optional" />
+              </div>
+              <div class="col-sm-6">
+                <label for="email">Email Address *</label>
+                <input type="email" class="form-control" id="email" placeholder="you@example.com" />
+              </div>
+              <div class="col-sm-6">
+                <label for="phone">Phone Number</label>
+                <input type="tel" class="form-control" id="phone" placeholder="(555) 000-0000" />
+              </div>
+              <div class="col-12">
+                <label for="how-heard">How did you hear about us?</label>
+                <select class="form-select" id="how-heard">
+                  <option value="" disabled selected>Select one</option>
+                  <option>Google Search</option>
+                  <option>Friend / Word of Mouth</option>
+                  <option>Social Media</option>
+                  <option>Past Client</option>
+                  <option>Other</option>
+                </select>
+              </div>
+            </div>
+            <div class="d-flex justify-content-end mt-4">
+              <button class="btn-prime" onclick="nextStep(1)">Next: Event Info →</button>
+            </div>
+          </div>
+
+          <!-- STEP 2: Event info -->
+          <div class="form-step" id="step-2">
+            <div class="step-heading">Your Event</div>
+            <p class="step-sub">Tell us what we're working with.</p>
+            <div class="row g-3">
+              <div class="col-sm-6">
+                <label for="event-type">Event Type *</label>
+                <select class="form-select" id="event-type">
+                  <option value="" disabled selected>Select event type</option>
+                  <option>Bachelorette Party</option>
+                  <option>Bachelor Party</option>
+                  <option>Birthday Party</option>
+                  <option>Girls Night Out</option>
+                  <option>Private Party</option>
+                  <option>Special Event</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="col-sm-6">
+                <label for="event-date">Event Date *</label>
+                <input type="date" class="form-control" id="event-date" />
+              </div>
+              <div class="col-sm-6">
+                <label for="event-time">Approximate Start Time</label>
+                <input type="time" class="form-control" id="event-time" />
+              </div>
+              <div class="col-sm-6">
+                <label for="city">City / Location *</label>
+                <input type="text" class="form-control" id="city" placeholder="Virginia Beach, Richmond..." />
+              </div>
+              <div class="col-12">
+                <label>Number of Guests</label>
+                <div class="guest-pills">
+                  <span class="guest-pill" data-val="1–5">1–5</span>
+                  <span class="guest-pill" data-val="6–10">6–10</span>
+                  <span class="guest-pill" data-val="11–20">11–20</span>
+                  <span class="guest-pill" data-val="21–40">21–40</span>
+                  <span class="guest-pill" data-val="40+">40+</span>
+                </div>
+              </div>
+            </div>
+            <div class="d-flex justify-content-between mt-4">
+              <button class="btn-back" onclick="prevStep(2)">← Back</button>
+              <button class="btn-prime" onclick="nextStep(2)">Next: Entertainer →</button>
+            </div>
+          </div>
+
+          <!-- STEP 3: Entertainer preferences -->
+          <div class="form-step" id="step-3">
+            <div class="step-heading">Entertainment Details</div>
+            <p class="step-sub">Who do you want at your event?</p>
+            <div class="mb-4">
+              <label>Entertainer Type *</label>
+              <div class="type-selector">
+                <div class="type-option" data-val="Male" onclick="selectType(this)">
+                  <span class="type-option-icon">🕺</span>
+                  <div class="type-option-label">Male</div>
+                </div>
+                <div class="type-option" data-val="Female" onclick="selectType(this)">
+                  <span class="type-option-icon">💃</span>
+                  <div class="type-option-label">Female</div>
+                </div>
+                <div class="type-option" data-val="Both" onclick="selectType(this)">
+                  <span class="type-option-icon">🎭</span>
+                  <div class="type-option-label">Both</div>
+                </div>
+              </div>
+            </div>
+            <div class="mb-4">
+              <label for="num-performers">Number of Performers</label>
+              <select class="form-select" id="num-performers">
+                <option value="" disabled selected>How many?</option>
+                <option>1 Performer</option>
+                <option>2 Performers</option>
+                <option>3 Performers</option>
+                <option>4+ Performers</option>
+                <option>Not sure — advise me</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label for="venue-type">Venue Type</label>
+              <select class="form-select" id="venue-type">
+                <option value="" disabled selected>Where is the event?</option>
+                <option>Private Home</option>
+                <option>Hotel Room / Suite</option>
+                <option>Airbnb / Vacation Rental</option>
+                <option>Event Venue / Hall</option>
+                <option>Nightclub / Bar</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label for="notes">Special Requests or Notes</label>
+              <textarea class="form-control" id="notes" rows="4" placeholder="Theme, costume preferences, specific requests, anything we should know..."></textarea>
+            </div>
+            <div class="d-flex justify-content-between mt-4">
+              <button class="btn-back" onclick="prevStep(3)">← Back</button>
+              <button class="btn-prime" onclick="nextStep(3)">Review Booking →</button>
+            </div>
+          </div>
+
+          <!-- STEP 4: Review -->
+          <div class="form-step" id="step-4">
+            <div class="step-heading">Review & Send</div>
+            <p class="step-sub">Double-check your details before we send it off.</p>
+
+            <div id="reviewSummary" style="margin-bottom: 2rem; background: var(--pt-black); border: 1px solid rgba(245,200,66,0.1); padding: 1.5rem;">
+              <!-- Populated by JS -->
+            </div>
+
+            <div style="background: rgba(245,200,66,0.04); border-left: 3px solid var(--pt-gold); padding: 1rem 1.5rem; margin-bottom: 2rem;">
+              <p style="font-size: 0.82rem; color: rgba(240,237,230,0.5); font-weight: 300; line-height: 1.7; margin: 0;">
+                By submitting this form you confirm you are 18+ and agree to our terms of service. All information is kept strictly confidential.
+              </p>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center">
+              <button class="btn-back" onclick="prevStep(4)">← Edit</button>
+              <button class="btn-prime" onclick="submitForm()" id="submitBtn">Send Booking Request ✓</button>
+            </div>
+          </div>
+
+          <!-- SUCCESS -->
+          <div class="form-success" id="formSuccess">
+            <span class="success-icon">🎉</span>
+            <div class="success-title">You're All Set!</div>
+            <p class="success-sub">Your booking request is in. We'll review your details and reach back within 24 hours — usually much sooner. Get ready for a night to remember.</p>
+            <a href="index.html" class="btn-prime" style="margin-top: 2rem; text-decoration: none; display: inline-block;">← Back to Home</a>
+          </div>
+
+        </div><!-- /form-wrap -->
+      </div><!-- /form col -->
+
+      <!-- SIDEBAR -->
+      <div class="col-lg-5">
+        <div class="info-sidebar">
+
+          <!-- Direct contact -->
+          <div class="info-block">
+            <div class="info-block-title">Reach Us Directly</div>
+            <div class="contact-row">
+              <div class="contact-icon">✉️</div>
+              <div>
+                <div class="contact-label">Email</div>
+                <div class="contact-value"><a href="mailto:info@primetimestrippers.com">info@primetimestrippers.com</a></div>
+              </div>
+            </div>
+            <div class="contact-row">
+              <div class="contact-icon">⏱️</div>
+              <div>
+                <div class="contact-label">Response Time</div>
+                <div class="contact-value">Within 24 hours — usually same day</div>
+              </div>
+            </div>
+            <div class="contact-row">
+              <div class="contact-icon">📍</div>
+              <div>
+                <div class="contact-label">Service Area</div>
+                <div class="contact-value">All of Virginia, statewide</div>
+              </div>
+            </div>
+            <div class="contact-row">
+              <div class="contact-icon">🔒</div>
+              <div>
+                <div class="contact-label">Privacy</div>
+                <div class="contact-value">All bookings 100% confidential</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ -->
+          <div class="info-block">
+            <div class="info-block-title">Common Questions</div>
+
+            <div class="faq-item">
+              <div class="faq-q" onclick="toggleFaq(this)">
+                How far in advance should I book?
+                <span class="faq-arrow">▼</span>
+              </div>
+              <div class="faq-a">We recommend booking at least 1–2 weeks in advance, especially for weekends. That said, we do accommodate last-minute requests when availability allows — reach out and we'll do our best.</div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-q" onclick="toggleFaq(this)">
+                Do you travel to my location?
+                <span class="faq-arrow">▼</span>
+              </div>
+              <div class="faq-a">Yes — we come to you. Homes, hotels, Airbnbs, event venues, and more. We cover all of Virginia statewide and will discuss any travel fees for locations outside our primary service area.</div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-q" onclick="toggleFaq(this)">
+                What should I expect after I submit?
+                <span class="faq-arrow">▼</span>
+              </div>
+              <div class="faq-a">We'll review your request and follow up via email within 24 hours (usually faster). We'll confirm availability, answer any questions, and lock in all the details for your event.</div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-q" onclick="toggleFaq(this)">
+                Are your performers professional?
+                <span class="faq-arrow">▼</span>
+              </div>
+              <div class="faq-a">Absolutely. Every performer on our roster is vetted, experienced, and professional. We don't send amateurs. All performers are legal adults and are held to a high standard of conduct.</div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-q" onclick="toggleFaq(this)">
+                Is my information kept private?
+                <span class="faq-arrow">▼</span>
+              </div>
+              <div class="faq-a">Yes, completely. We never share client information with third parties. Everything about your booking — who, what, where — stays strictly between you and us.</div>
+            </div>
+
+          </div><!-- /faq block -->
+
+        </div><!-- /info-sidebar -->
+      </div><!-- /sidebar col -->
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="d-flex flex-column flex-md-row align-items-center justify-content-between gap-3">
+      <div>
+        <div class="footer-brand">PrimeTime<span>Strippers</span></div>
+        <div class="footer-meta mt-1">Virginia's Premier Adult Entertainment · 18+ Only</div>
+      </div>
+      <div class="footer-links">
+        <a href="index.html#services">Services</a>
+        <a href="index.html#events">Events</a>
+        <a href="index.html#areas">Areas</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Book Now</a>
+      </div>
+    </div>
+    <hr style="border-color: rgba(245,200,66,0.08); margin: 1.5rem 0;" />
+    <p style="font-size: 0.72rem; color: rgba(240,237,230,0.2); text-align:center; font-family: 'Barlow Condensed', sans-serif; letter-spacing: 0.08em;">
+      &copy; 2025 PrimeTime Strippers. All rights reserved. For adult entertainment bookings in Virginia. Must be 18+ to use this site or book services. All performers are legal adults.
+    </p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Age gate
+  function enterSite() {
+    document.getElementById('ageGate').style.display = 'none';
+    sessionStorage.setItem('ageVerified', '1');
+  }
+  if (sessionStorage.getItem('ageVerified')) {
+    document.getElementById('ageGate').style.display = 'none';
+  }
+
+  // Navbar scroll
+  window.addEventListener('scroll', () => {
+    document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // ===== MULTI-STEP FORM =====
+  let currentStep = 1;
+  const totalSteps = 4;
+  let selectedType = '';
+  let selectedGuests = '';
+
+  // Guest pills
+  document.querySelectorAll('.guest-pill').forEach(pill => {
+    pill.addEventListener('click', () => {
+      document.querySelectorAll('.guest-pill').forEach(p => p.classList.remove('selected'));
+      pill.classList.add('selected');
+      selectedGuests = pill.dataset.val;
+    });
+  });
+
+  // Entertainer type selector
+  function selectType(el) {
+    document.querySelectorAll('.type-option').forEach(o => o.classList.remove('selected'));
+    el.classList.add('selected');
+    selectedType = el.dataset.val;
+  }
+
+  function goToStep(n) {
+    // Hide all
+    document.querySelectorAll('.form-step').forEach(s => s.classList.remove('active'));
+    document.getElementById('step-' + n).classList.add('active');
+
+    // Update dots
+    for (let i = 1; i <= totalSteps; i++) {
+      const dot = document.getElementById('dot-' + i);
+      dot.classList.remove('active', 'done');
+      if (i < n) dot.classList.add('done');
+      else if (i === n) dot.classList.add('active');
+    }
+
+    // Update connectors
+    for (let i = 1; i <= totalSteps - 1; i++) {
+      const conn = document.getElementById('conn-' + i);
+      conn.classList.toggle('filled', i < n);
+    }
+
+    currentStep = n;
+  }
+
+  function nextStep(from) {
+    // Basic validation per step
+    if (from === 1) {
+      const fname = document.getElementById('fname').value.trim();
+      const email = document.getElementById('email').value.trim();
+      if (!fname || !email) {
+        highlight(['fname', 'email'], [fname, email]);
+        return;
+      }
+    }
+    if (from === 2) {
+      const evType = document.getElementById('event-type').value;
+      const evDate = document.getElementById('event-date').value;
+      const city = document.getElementById('city').value.trim();
+      if (!evType || !evDate || !city) {
+        highlight(['event-type', 'event-date', 'city'], [evType, evDate, city]);
+        return;
+      }
+    }
+    if (from === 3) {
+      if (!selectedType) {
+        alert('Please select an entertainer type.');
+        return;
+      }
+    }
+
+    if (from === 3) buildReview();
+    goToStep(from + 1);
+    window.scrollTo({ top: document.querySelector('.form-wrap').offsetTop - 80, behavior: 'smooth' });
+  }
+
+  function prevStep(from) {
+    goToStep(from - 1);
+    window.scrollTo({ top: document.querySelector('.form-wrap').offsetTop - 80, behavior: 'smooth' });
+  }
+
+  function highlight(ids, vals) {
+    ids.forEach((id, i) => {
+      const el = document.getElementById(id);
+      if (!vals[i]) {
+        el.classList.add('is-invalid');
+        el.addEventListener('input', () => el.classList.remove('is-invalid'), { once: true });
+      }
+    });
+  }
+
+  function buildReview() {
+    const data = {
+      'Name': (document.getElementById('fname').value + ' ' + document.getElementById('lname').value).trim(),
+      'Email': document.getElementById('email').value,
+      'Phone': document.getElementById('phone').value || '—',
+      'Event Type': document.getElementById('event-type').value,
+      'Date': formatDate(document.getElementById('event-date').value),
+      'Time': formatTime(document.getElementById('event-time').value) || '—',
+      'Location': document.getElementById('city').value,
+      'Guests': selectedGuests || '—',
+      'Entertainer': selectedType,
+      'Performers': document.getElementById('num-performers').value || '—',
+      'Venue': document.getElementById('venue-type').value || '—',
+    };
+
+    const notes = document.getElementById('notes').value.trim();
+    if (notes) data['Notes'] = notes;
+
+    const html = Object.entries(data).map(([k, v]) =>
+      `<div class="review-row">
+        <span class="review-key">${k}</span>
+        <span class="review-val">${k === 'Entertainer' ? `<span class="gold">${v}</span>` : v}</span>
+      </div>`
+    ).join('');
+
+    document.getElementById('reviewSummary').innerHTML = html;
+  }
+
+  function formatDate(val) {
+    if (!val) return '—';
+    const d = new Date(val + 'T12:00:00');
+    return d.toLocaleDateString('en-US', { weekday: 'short', year: 'numeric', month: 'long', day: 'numeric' });
+  }
+
+  function formatTime(val) {
+    if (!val) return '';
+    const [h, m] = val.split(':');
+    const hr = parseInt(h);
+    const ampm = hr >= 12 ? 'PM' : 'AM';
+    return `${hr % 12 || 12}:${m} ${ampm}`;
+  }
+
+  function submitForm() {
+    const btn = document.getElementById('submitBtn');
+    btn.disabled = true;
+    btn.textContent = 'Sending...';
+    setTimeout(() => {
+      document.getElementById('step-4').classList.remove('active');
+      document.getElementById('stepProgress').style.display = 'none';
+      const success = document.getElementById('formSuccess');
+      success.style.display = 'block';
+      window.scrollTo({ top: document.querySelector('.form-wrap').offsetTop - 80, behavior: 'smooth' });
+    }, 900);
+  }
+
+  // ===== FAQ ACCORDION =====
+  function toggleFaq(el) {
+    const item = el.parentElement;
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+</script>
+</body>
+</html>
